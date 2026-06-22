@@ -53,6 +53,12 @@ jobs:
     if: github.ref == 'refs/heads/main'
 
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image for deploy
+        run: docker build -t ${{ env.IMAGE_NAME }}:latest .
+
       - name: Stop old container
         continue-on-error: true
         run: docker rm -f ${{ env.CONTAINER_NAME }}
